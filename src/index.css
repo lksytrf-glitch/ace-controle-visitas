@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 42 33% 98%;
+    --foreground: 172 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 172 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 172 30% 12%;
+    --primary: 170 62% 21%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 168 22% 94%;
+    --secondary-foreground: 172 34% 16%;
+    --muted: 42 22% 95%;
+    --muted-foreground: 174 11% 42%;
+    --accent: 36 92% 92%;
+    --accent-foreground: 28 60% 24%;
+    --destructive: 355 68% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 170 16% 88%;
+    --input: 170 16% 87%;
+    --ring: 170 55% 32%;
+    --chart-1: 170 62% 30%;
+    --chart-2: 36 88% 52%;
+    --chart-3: 196 55% 42%;
+    --chart-4: 12 68% 58%;
+    --chart-5: 152 40% 44%;
+    --radius: 0.85rem;
+    --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 172 30% 16%;
+    --sidebar-primary: 170 62% 21%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 168 22% 94%;
+    --sidebar-accent-foreground: 172 34% 16%;
+    --sidebar-border: 170 16% 90%;
+    --sidebar-ring: 170 55% 32%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "cv05" 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+  @media (min-width: 768px) {
+    input, select, textarea { font-size: 14px; }
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border border-border/80 bg-card;
+  }
+  .field-label {
+    @apply text-[12px] font-semibold uppercase tracking-[0.08em] text-muted-foreground;
+  }
+  .page-title {
+    @apply text-[22px] font-bold leading-tight md:text-[27px];
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@keyframes ace-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: ace-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
