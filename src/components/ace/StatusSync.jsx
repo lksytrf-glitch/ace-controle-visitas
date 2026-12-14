@@ -10,11 +10,11 @@ export default function StatusSync({ compacto = false }) {
   let Icone = Cloud;
   let texto = 'Salvo na nuvem';
   let cor = 'text-primary';
-  if (s.modo !== 'nuvem') {
+  if (!s.online) {
     Icone = HardDrive;
-    texto = 'Salvo só neste aparelho';
+    texto = s.pendentes > 0 ? `Sem conexão · ${s.pendentes} alteração(ões) guardada(s) no aparelho` : 'Sem conexão — salvando neste aparelho';
     cor = 'text-amber-700';
-  } else if (s.erro || s.pendentes > 0) {
+  } else if (s.pendentes > 0) {
     Icone = CloudOff;
     texto = s.erro ? `${s.pendentes} alteração(ões) aguardando envio` : 'Sincronizando...';
     cor = 'text-amber-700';

@@ -1,0 +1,15 @@
+{
+  "name": "ACE — Controle de Visitas",
+  "short_name": "ACE Visitas",
+  "description": "Registro de imóveis, visitas, depósitos inspecionados e retornos para o Agente de Combate às Endemias.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f1e6",
+  "theme_color": "#0f4c43",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
