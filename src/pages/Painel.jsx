@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Building2, CheckCircle2, CircleSlash, Ban, CalendarClock, AlertTriangle,
-  CalendarCheck2, Percent, Plus, ClipboardPlus, BarChart3, ArrowRight, RefreshCw,
+  CalendarCheck2, Plus, ClipboardPlus, BarChart3, ArrowRight, RefreshCw,
 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { arr, calcularMetricas } from '@/lib/dados';
@@ -74,7 +74,10 @@ export default function Painel() {
     <div className="animate-rise space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Meu território</p>
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-[3px] rounded-full bg-primary/70" />
+            <p className="text-[12.5px] font-semibold text-primary/80">Meu território</p>
+          </div>
           <h1 className="page-title mt-1.5">Painel do ciclo</h1>
           <div className="mt-2 flex items-center gap-2">
             {ciclo ? (
@@ -95,44 +98,61 @@ export default function Painel() {
         </Link>
       </div>
 
-      <div className="surface p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Cobertura do ciclo</p>
-            <p className="mt-2 font-heading text-[38px] font-extrabold leading-none">
-              {metricas.cobertura}
-              <span className="ml-1 text-[18px] font-bold text-muted-foreground">%</span>
+      <div className="surface relative overflow-hidden p-5">
+        <div
+          className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-[0.07]"
+          style={{ background: 'radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%)' }}
+          aria-hidden="true"
+        />
+        <div className="relative flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-[12.5px] font-semibold text-muted-foreground">Cobertura do território neste ciclo</p>
+            <p className="mt-2.5 text-[13px] leading-relaxed text-foreground/80">
+              <span className="font-bold text-foreground">{metricas.inspecionados}</span> de{' '}
+              <span className="font-bold text-foreground">{metricas.elegiveis}</span> imóveis elegíveis já receberam
+              inspeção efetiva.
             </p>
-            <p className="mt-2 text-[12px] text-muted-foreground">
-              {metricas.inspecionados} de {metricas.elegiveis} imóveis elegíveis inspecionados
+            <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+              Cobertura = inspecionados ÷ elegíveis × 100{ciclo ? '' : ' · nenhum ciclo ativo no momento'}
             </p>
           </div>
-          <div className="flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-[11px] font-semibold text-muted-foreground">
-            <Percent className="h-3 w-3" /> {metricas.elegiveis ? 'ciclo atual' : 'sem ciclo'}
+
+          <div className="relative flex h-[104px] w-[104px] shrink-0 items-center justify-center">
+            <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="hsl(var(--secondary))" strokeWidth="9" />
+              <circle
+                cx="50"
+                cy="50"
+                r="42"
+                fill="none"
+                stroke="hsl(var(--primary))"
+                strokeWidth="9"
+                strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 42}
+                strokeDashoffset={2 * Math.PI * 42 * (1 - metricas.cobertura / 100)}
+                className="transition-[stroke-dashoffset] duration-700 ease-out"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-heading text-[22px] font-extrabold leading-none">{metricas.cobertura}%</span>
+              <span className="mt-0.5 text-[9.5px] font-semibold text-muted-foreground">coberto</span>
+            </div>
           </div>
         </div>
-        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-secondary">
-          <div
-            className="h-full rounded-full bg-primary transition-all duration-700"
-            style={{ width: `${metricas.cobertura}%` }}
-          />
-        </div>
-        <p className="mt-2.5 text-[11.5px] text-muted-foreground">
-          Cobertura = imóveis elegíveis com inspeção efetiva ÷ imóveis elegíveis × 100
-        </p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        <Stat label="Imóveis cadastrados" value={metricas.cadastrados} hint="ativos no território" icon={Building2} />
-        <Stat label="Elegíveis no ciclo" value={metricas.elegiveis} hint="snapshot do ciclo ativo" icon={CheckCircle2} />
-        <Stat label="Inspecionados" value={metricas.inspecionados} hint="imóveis distintos" icon={CheckCircle2} />
-        <Stat label="Não inspecionados" value={metricas.naoInspecionados} hint="pendentes no ciclo" icon={CircleSlash} />
-        <Stat label="Fechados / recusa" value={metricas.fechadosRecusa} hint="tentativas sem inspeção" icon={Ban} />
+        <Stat label="Imóveis cadastrados" value={metricas.cadastrados} hint="ativos no território" icon={Building2} tone="neutral" />
+        <Stat label="Elegíveis no ciclo" value={metricas.elegiveis} hint="snapshot do ciclo ativo" icon={CheckCircle2} tone="neutral" />
+        <Stat label="Inspecionados" value={metricas.inspecionados} hint="imóveis distintos" icon={CheckCircle2} tone="success" />
+        <Stat label="Não inspecionados" value={metricas.naoInspecionados} hint="pendentes no ciclo" icon={CircleSlash} tone="warning" />
+        <Stat label="Fechados / recusa" value={metricas.fechadosRecusa} hint="tentativas sem inspeção" icon={Ban} tone="danger" />
         <Stat
           label="Visitas hoje"
           value={metricas.visitasHoje}
           hint="toque para ver e editar"
           icon={CalendarCheck2}
+          tone="neutral"
           onClick={() => setHojeAberto(true)}
         />
       </div>
@@ -181,7 +201,10 @@ export default function Painel() {
       )}
 
       <div>
-        <h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Atalhos</h2>
+        <div className="mb-3 flex items-center gap-2">
+          <span className="h-3 w-[3px] rounded-full bg-primary/70" />
+          <h2 className="text-[12.5px] font-semibold text-primary/80">Atalhos</h2>
+        </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {atalhos.map(({ to, label, icon: Icon, desc }) => (
             <Link

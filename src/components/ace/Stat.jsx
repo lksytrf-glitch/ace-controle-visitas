@@ -1,14 +1,21 @@
 import React from 'react';
 
+const TONES = {
+  default: { accent: '', value: '', icon: 'text-primary/50' },
+  neutral: { accent: '', value: '', icon: 'text-primary/50' },
+  success: { accent: 'border-emerald-200/70 bg-emerald-50/50', value: '', icon: 'text-emerald-600/70' },
+  warning: { accent: 'border-amber-200/70 bg-amber-50/50', value: '', icon: 'text-amber-600/70' },
+  primary: { accent: 'border-primary/20 bg-primary/[0.04]', value: '', icon: 'text-primary/50' },
+  danger: {
+    accent: 'border-destructive/25 bg-destructive/5',
+    value: 'text-destructive',
+    icon: 'text-destructive/60',
+  },
+};
+
 export default function Stat({ label, value, hint, icon: Icon, tone = 'default', onClick }) {
-  const accent =
-    tone === 'danger'
-      ? 'border-destructive/25 bg-destructive/5 text-destructive'
-      : tone === 'primary'
-        ? 'border-primary/20 bg-primary/[0.04]'
-        : '';
-  const valueTone = tone === 'danger' ? 'text-destructive' : '';
-  const iconTone = tone === 'danger' ? 'text-destructive/60' : 'text-primary/50';
+  const t = TONES[tone] || TONES.default;
+  const { accent, value: valueTone, icon: iconTone } = t;
   const Tag = onClick ? 'button' : 'div';
 
   return (
