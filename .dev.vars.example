@@ -1,0 +1,2 @@
+# Copie para .dev.vars (não versionado) para rodar `npm run dev:cf` localmente.
+JWT_SECRET=segredo-local-qualquer-coisa

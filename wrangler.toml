@@ -1,0 +1,24 @@
+name = "ace-controle-visitas"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/uploads/*"]
+# Com um Worker presente, uma rota que bate com um arquivo estático é servida direto;
+# o que não bate (ex.: /api/..., /uploads/..., ou uma rota do React como /imoveis) cai
+# no index.html (SPA) ou no Worker acima, conforme o caso.
+
+# Depois de criar o banco (`wrangler d1 create ace`), troque o database_id pelo que a Cloudflare mostrar.
+[[d1_databases]]
+binding = "DB"
+database_name = "ace"
+database_id = "COLOQUE_AQUI_O_ID_DO_BANCO_D1"
+migrations_dir = "migrations"
+
+# Depois de criar o bucket (`wrangler r2 bucket create ace-uploads`), confirme o nome abaixo.
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "ace-uploads"
